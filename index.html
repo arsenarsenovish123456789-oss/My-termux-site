@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After Effects Tutorials</title>
+  <meta
+    name="description"
+    content="Функциональный сайт с туториалами по After Effects, подборками пресетов, сценпаков и плагинов."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#hero">
+        <span class="brand-mark">AE</span>
+        <span class="brand-text">
+          <strong>After Effects Tutorials</strong>
+          <small>edits, scenepacks, presets, plugins</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a href="#tutorials">Туториалы</a>
+        <a href="#resources">Ресурсы</a>
+        <a href="#account">Аккаунт</a>
+      </nav>
+
+      <a class="nav-button" href="https://t.me/EditsCommunityy" target="_blank" rel="noreferrer">Telegram</a>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Based on Edits Community + your AE stack</div>
+          <h1>After Effects tutorials для эдитов, сценпаков и плагинов</h1>
+          <p>
+            Сайт собран под тематику канала <a class="inline-link" href="https://t.me/EditsCommunityy" target="_blank" rel="noreferrer">Edits Community</a>:
+            туториалы по монтажу в After Effects, подборки preset-паков, сценпаков,
+            исходников и плагинов. Локально всё работает без backend и сохраняет
+            профиль, избранное и прогресс через браузер.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tutorials">Смотреть туториалы</a>
+            <a class="button button-secondary" href="#account">Открыть профиль</a>
+          </div>
+
+          <div class="hero-stats">
+            <article>
+              <strong id="tutorial-count">0</strong>
+              <span>уроков в каталоге</span>
+            </article>
+            <article>
+              <strong id="resource-count">0</strong>
+              <span>локальных наборов</span>
+            </article>
+            <article>
+              <strong id="favorite-count">0</strong>
+              <span>избранных уроков</span>
+            </article>
+          </div>
+        </div>
+
+        <section class="hero-panel" id="account">
+          <div class="panel-glow"></div>
+          <div class="panel-top">
+            <div>
+              <span class="panel-label">Personal access</span>
+              <h2>Профиль редактора</h2>
+            </div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              local save
+            </div>
+          </div>
+
+          <div class="auth-switcher" role="tablist" aria-label="Account tabs">
+            <button class="switcher-button is-active" data-mode="login" type="button">Вход</button>
+            <button class="switcher-button" data-mode="register" type="button">Регистрация</button>
+          </div>
+
+          <form class="auth-form" id="login-form">
+            <label>
+              <span>Username</span>
+              <input id="login-username" type="text" placeholder="editorname">
+            </label>
+
+            <label>
+              <span>Пароль</span>
+              <input id="login-password" type="password" placeholder="Введите пароль">
+            </label>
+
+            <button class="button button-primary button-full" type="submit">Войти в профиль</button>
+          </form>
+
+          <form class="auth-form is-hidden" id="register-form">
+            <label>
+              <span>Имя пользователя</span>
+              <input id="register-username" type="text" placeholder="neweditor">
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input id="register-email" type="email" placeholder="name@example.com">
+            </label>
+
+            <label>
+              <span>Пароль</span>
+              <input id="register-password" type="password" placeholder="Минимум 4 символа">
+            </label>
+
+            <div class="password-meter">
+              <div class="password-meter-bar" id="password-meter-bar"></div>
+            </div>
+
+            <button class="button button-primary button-full" type="submit">Создать профиль</button>
+          </form>
+
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+
+          <div class="profile-card is-hidden" id="profile-card">
+            <div class="profile-head">
+              <div>
+                <span class="panel-label">Logged in</span>
+                <strong id="profile-name">-</strong>
+              </div>
+              <button class="button button-secondary small-button" id="logout-button" type="button">Выйти</button>
+            </div>
+            <div class="profile-grid">
+              <div class="mini-card">
+                <span>Email</span>
+                <strong id="profile-email">-</strong>
+              </div>
+              <div class="mini-card">
+                <span>Favorite lessons</span>
+                <strong id="profile-favorites">0</strong>
+              </div>
+              <div class="mini-card">
+                <span>Watched lessons</span>
+                <strong id="profile-watched">0</strong>
+              </div>
+              <div class="mini-card">
+                <span>Last login</span>
+                <strong id="profile-last-login">-</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="filter-panel" id="tutorials">
+        <div>
+          <div class="eyebrow">Tutorial library</div>
+          <h2>Каталог уроков по монтажу и эффектам</h2>
+        </div>
+
+        <div class="filter-controls">
+          <input id="search-input" type="search" placeholder="Поиск: glow, velocity, shake, scenepack...">
+          <select id="category-filter">
+            <option value="all">Все категории</option>
+            <option value="edits">Edits</option>
+            <option value="scenepacks">Scenepacks</option>
+            <option value="presets">Presets</option>
+            <option value="plugins">Plugins</option>
+            <option value="basics">Basics</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="tutorial-grid" id="tutorial-grid"></section>
+
+      <section class="resources" id="resources">
+        <div class="section-copy">
+          <div class="eyebrow">Available packs</div>
+          <h2>Локальные наборы и инструменты</h2>
+          <p>
+            Раздел собран на основе того, что уже есть в твоих папках: `AEJuice`,
+            `VideoCopilot`, `Red Giant`, `Optical Flares`, `FXConsole`, `Magic Bullet Looks`,
+            `Supercomp`. Это можно использовать как готовые опоры для следующих страниц.
+          </p>
+        </div>
+
+        <div class="resource-grid" id="resource-grid"></div>
+      </section>
+
+      <section class="cta" id="community">
+        <div>
+          <div class="eyebrow">Community source</div>
+          <h2>Открыть Telegram-канал с исходной тематикой</h2>
+          <p>
+            Основа контента взята из открытого описания канала Edits Community:
+            `After Effects`, `AE Edits`, `scenepacks`, `исходники`, `presets`, `AE plugins`.
+          </p>
+        </div>
+
+        <a class="button button-primary" href="https://t.me/EditsCommunityy" target="_blank" rel="noreferrer">Перейти в Telegram</a>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
